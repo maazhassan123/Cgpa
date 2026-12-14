@@ -145,7 +145,7 @@ function initTabs() {
         btn.className = `tab-btn ${i === currentSemester ? 'active' : ''}`;
         btn.innerHTML = `
             <span class="tab-credits-badge">${credits} Cr</span>
-            <span class="tab-title">Semester ${i}</span>
+            <span class="tab-title">Sem<span class="semester-ending">ester</span> ${i}</span>
         `;
         btn.addEventListener('click', () => {
             currentSemester = i;

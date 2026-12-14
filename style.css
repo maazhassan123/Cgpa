@@ -24,7 +24,6 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow-x: hidden;
     position: relative;
 }
 
@@ -86,9 +85,11 @@ body {
 
 /* App Container */
 .app-container {
-    width: 90%;
+    width: calc(100% - clamp(1.5rem, 6vw, 4rem));
+    min-width: 0;
+    overflow-wrap: anywhere;
     max-width: 800px;
-    padding: 2rem 0;
+    padding: clamp(1rem, 4vw, 2rem) 0;
     z-index: 1;
 }
 
@@ -98,7 +99,7 @@ header {
 }
 
 header h1 {
-    font-size: 3rem;
+    font-size: clamp(1.5rem, 6.8vw, 3rem);
     font-weight: 700;
     background: linear-gradient(to right, #c084fc, #f472b6);
     -webkit-background-clip: text;
@@ -115,33 +116,29 @@ header p {
 /* Semester Tabs */
 .semester-tabs-container {
     margin-bottom: 1.5rem;
-    overflow-x: auto;
-    padding-bottom: 10px;
-    /* Hide scrollbar aesthetics if needed */
 }
 
 .semester-tabs {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.5rem;
-    /* justify-content: center;  Allow wrapping or scrolling */
 }
 
 .tab-btn {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--card-border);
     color: var(--text-color);
-    padding: 0.6rem 1.4rem;
+    padding: 0.6rem 0.1rem;
     border-radius: 16px;
     cursor: pointer;
     transition: all 0.3s ease;
-    white-space: nowrap;
     font-family: var(--font-family);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 0.2rem;
-    min-width: 110px;
+    min-width: 0;
 }
 
 .tab-btn .tab-credits-badge {
@@ -181,14 +178,14 @@ header p {
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--card-border);
     border-radius: 20px;
-    padding: 2rem;
+    padding: clamp(0.875rem, 3.5vw, 2rem);
     box-shadow: var(--glass-shadow);
 }
 
 /* Courses List */
 .courses-header {
     display: grid;
-    grid-template-columns: 1fr 100px 150px;
+    grid-template-columns: minmax(0, 1fr) 5rem 13rem;
     gap: 1rem;
     padding-bottom: 1rem;
     border-bottom: 1px solid var(--card-border);
@@ -199,7 +196,7 @@ header p {
 
 .course-item {
     display: grid;
-    grid-template-columns: 1fr 100px 150px;
+    grid-template-columns: minmax(0, 1fr) 5rem 13rem;
     gap: 1rem;
     align-items: center;
     margin-bottom: 1rem;
@@ -224,7 +221,11 @@ header p {
 }
 
 select.grade-select {
-    width: 100%;
+    width: 7.5rem;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 1rem;
+    color-scheme: dark;
     padding: 0.6rem;
     border-radius: 8px;
     background: rgba(0, 0, 0, 0.3);
@@ -242,6 +243,7 @@ select.grade-select:focus {
 
 /* Calculator Button */
 .actions {
+    flex-wrap: wrap;
     margin-top: 2rem;
     display: flex;
     justify-content: flex-end;
@@ -305,6 +307,7 @@ select.grade-select:focus {
 }
 
 .result-modal.hidden {
+    visibility: hidden;
     opacity: 0;
     pointer-events: none;
 }
@@ -319,12 +322,22 @@ select.grade-select:focus {
     position: relative;
     width: 90%;
     max-width: 480px;
+    max-height: calc(100% - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+#modalTitle {
+    padding-inline: 2rem;
+    font-size: clamp(1.15rem, 5vw, 1.5rem);
 }
 
 .close-btn {
     position: absolute;
     top: 1rem;
-    right: 1.25rem;
+    right: 0.5rem;
+    width: 44px;
+    height: 44px;
     font-size: 1.75rem;
     background: transparent;
     border: none;
@@ -446,6 +459,8 @@ select.grade-select:focus {
 }
 
 .prev-sem-info {
+    flex-wrap: wrap;
+    gap: 0.25rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -472,6 +487,7 @@ select.grade-select:focus {
 }
 
 .prev-sem-input {
+    min-height: 44px;
     width: 100%;
     padding: 0.55rem 0.75rem;
     border-radius: 8px;
@@ -479,7 +495,7 @@ select.grade-select:focus {
     border: 1px solid var(--card-border);
     color: #fff;
     font-family: var(--font-family);
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: 600;
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
@@ -518,19 +534,25 @@ select.grade-select:focus {
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 40rem) {
     .courses-header {
         display: none;
         /* Hide header on mobile for cleaner card look */
     }
 
     .course-item {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 0.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--card-border);
     }
 
-    .course-info {
-        grid-column: 1 / -1;
+    .grade-input-group select.grade-select {
+        flex: 1;
+    }
+
+    .input-label {
+        flex: 0 0 5rem;
     }
 
     .credit-hours {
@@ -564,15 +586,20 @@ select.grade-select:focus {
     .result-card .value {
         font-size: 2.2rem;
     }
+}
 
-    .previous-semesters-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 0.75rem;
+@media (max-width: 30rem) {
+    .semester-ending {
+        display: none;
+    }
+
+    .semester-tabs {
+        gap: 0.35rem;
     }
 }
 
-@media (max-width: 420px) {
-    .previous-semesters-grid {
+@media (max-width: 22rem) {
+    .results-grid {
         grid-template-columns: 1fr;
     }
 }
@@ -595,8 +622,4 @@ select.grade-select:focus {
     font-size: 0.8rem;
     opacity: 0.7;
     white-space: nowrap;
-}
-
-.grade-input-group select {
-    width: 120px;
 }
